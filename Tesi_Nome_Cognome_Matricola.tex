@@ -1,0 +1,60 @@
+\documentclass[a4paper, 10pt,twoside]{report}
+
+\usepackage{style/frontispiece}
+\usepackage{style/mystyle}
+
+% --- Smart Bibliography Pathing ---
+\ifSubfilesClassLoaded{
+    % If compiling a subfile (from the chapters/ folder)
+    \addbibresource{../bibliography/biblio.bib}
+}{
+    % If compiling the main file (from the root folder)
+    \addbibresource{bibliography/biblio.bib}
+}
+% Master Degree Course
+\def\myCDL{Corso di Laurea Magistrale in Fisica}
+
+% Title:
+\def\myTitle{Titolo Tesi} 
+
+% Author:
+\def\myName{Nome Cognome}
+\def\myMat{Matr. Nr.}
+ 
+\def\myRefereeA{Supervisor Name}
+\def\myRefereeB{Co-Supervisor Name 1}
+\def\myRefereeC{Co-Supervisor Name 2} 
+ 
+% ANNO ACCADEMICO
+\def\myYY{2025--2026}
+ 
+
+% ─────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% frontispiece with logo, title, author, referee, etc.
+\frontispiece{}
+
+\beforepreface% romans page numbering, sets pagestyle to empty
+
+\prefacesection{Abstract} %Abstract
+
+Abstract goes here.
+
+
+\tableofcontents
+\pagenumbering{gobble}
+
+\allowdisplaybreaks% To allow page breaks in the middle of equations
+
+\subfile{chapters/Introduzione}
+\subfile{chapters/chapter}
+
+\appendix
+
+\subfile{appendix/appendixA}
+
+% bibliography 
+\printbibliography{}
+
+\end{document}

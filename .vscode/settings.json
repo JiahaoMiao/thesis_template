@@ -1,0 +1,105 @@
+{
+  // ╔══════════════════════════════════════════════════════════════════════╗
+  // ║           LaTeX Workshop – thesis/.vscode/settings.json              ║
+  // ║   Subfiles workflow: main compiles everything, chapters standalone   ║
+  // ╚══════════════════════════════════════════════════════════════════════╝
+
+  // ── Output directory ────────────────────────────────────────────────────
+  // %WORKSPACE_FOLDER% = root of your project.
+  // %RELATIVE_DIR% = the folder containing the file (e.g., "chapters" or "appendix").
+  // If compiling the main file, %RELATIVE_DIR% is empty, routing to /build/
+  // If compiling a chapter, it routes to /build/chapters/
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/%RELATIVE_DIR%",
+
+  // ── Subfile root detection ───────────────────────────────────────────────
+  // When you open chapters/subfiles.tex, LW detects
+  // \documentclass[..]{subfiles} and compiles *that file* as the root.
+  // To compile the full thesis, open the main .tex file.
+  "latex-workshop.latex.rootFile.useSubFile": true,
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+
+  // ── Tools ────────────────────────────────────────────────────────────────
+  "latex-workshop.latex.tools": [
+    {
+      // latexmk with biber
+      "name": "latexmk-pdf",
+      "command": "latexmk",
+      "args": [
+        "-cd",
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-synctex=1",
+        "-outdir=%OUTDIR%",
+        "-f",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      // lualatex alternative
+      "name": "latexmk-lua",
+      "command": "latexmk",
+      "args": [
+        "-cd",
+        "-lualatex",
+        "-interaction=nonstopmode",
+        "-synctex=1",
+        "-outdir=%OUTDIR%",
+        "-f",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+
+  // ── Recipes ──────────────────────────────────────────────────────────────
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (pdflatex)",
+      "tools": ["latexmk-pdf"]
+    },
+    {
+      "name": "latexmk (lualatex)",
+      "tools": ["latexmk-lua"]
+    }
+  ],
+
+  "latex-workshop.latex.recipe.default": "lastUsed",
+
+  // ── SyncTeX ──────────────────────────────────────────────────────────────
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.view.pdf.viewer": "tab",
+
+  // ── Cleanup ───────────────────────────────────────────────────────────────
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux", "*.bbl", "*.bcf",
+    "*.blg", "*.run.xml",
+    "*.fdb_latexmk", "*.fls",
+    "*.idx", "*.ilg", "*.ind",
+    "*.lof", "*.log", "*.lot",
+    "*.nav", "*.out", "*.snm", "*.toc",
+    "*.synctex","*.xmpi"
+  ],
+
+  
+// ── Intellisense & Hover Previews (Quality of Life) ──────────────────────
+  "latex-workshop.intellisense.citation.backend": "biblatex",
+  "latex-workshop.intellisense.package.enabled": true,
+  "latex-workshop.hover.preview.enabled": true, // See equations when hovering over \ref
+  "latex-workshop.hover.ref.enabled": true,
+
+  // ── Editor & Notifications ───────────────────────────────────────────────
+  "latex-workshop.message.warning.show": false, // Stops annoying popups for minor warnings (still visible in Problems tab)
+  "latex-workshop.message.error.show": true,    // Keeps popups for actual compilation failures
+
+  // ── Linting / formatting ──────────────────────────────────────────────────
+  "latex-workshop.linting.chktex.enabled": false,
+  "latex-workshop.formatting.latex": "latexindent",
+  
+  
+  // ── Build trigger ─────────────────────────────────────────────────────────
+  "latex-workshop.latex.autoBuild.run": "never",
+}

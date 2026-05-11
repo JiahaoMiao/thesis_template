@@ -1,0 +1,88 @@
+% \ProvidesPackage{mystyle} 
+
+% ── Page geometry ────────────────────────────────────────────────────────
+\RequirePackage[a4paper]{geometry}     % Page format
+
+% ── Language ─────────────────────────────────────────────────────────────
+
+\RequirePackage[english]{babel}         % Language support
+ 
+% ── PDF/A compliance (load BEFORE hyperref) ───────────────────────────────
+
+\RequirePackage[a-1b]{pdfx}             % PDF-A standard compliant file (required for submission)
+
+% ── Graphics ─────────────────────────────────────────────────────────────
+\RequirePackage{newtxtext}
+
+% ── Graphics ─────────────────────────────────────────────────────────────
+\RequirePackage{graphicx}               % Advanced image functions
+\RequirePackage{caption}                % Caption customization
+\RequirePackage{subcaption}             % Subfigures
+\RequirePackage{xcolor}                 % Advanced color management
+\RequirePackage{float}                  % For images
+\graphicspath{{figures/}{../figures/}}  % Both paths: works whether compiling from master_thesis/ or chapters/
+
+% ── Tables ───────────────────────────────────────────────────────────────
+\RequirePackage{booktabs}
+\RequirePackage{array}
+
+
+% ── Math ─────────────────────────────────────────────────────────────────
+\RequirePackage{amssymb,amsmath,amsthm} % Mathematical symbols
+\RequirePackage{mathtools}              % Additional math tools
+\RequirePackage{bm}                     % Bold math symbols
+\RequirePackage{mathrsfs}               % Script math fonts         
+% \RequirePackage{siunitx}                % SI units
+% \sisetup{
+% 	retain-unity-mantissa = false
+% }
+\RequirePackage{physics}                % For physics notation (bra-ket, derivatives, etc.)
+% \AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+% ── Utilities ────────────────────────────────────────────────────────────
+\RequirePackage{xparse}                 % For defining new commands 
+\RequirePackage{verbatim}
+\RequirePackage{csquotes}   % required by biblatex
+
+% ── TikZ ────────────────────────────────────────────────────────────────
+
+\RequirePackage{tikz}
+\usetikzlibrary{matrix,decorations.pathmorphing,arrows.meta}
+
+% ── HEP particle names ───────────────────────────────────────────────────
+\RequirePackage{heppennames}
+
+% ── Listings (for Mathematica snippets) ──────────────────────────────────
+\RequirePackage{listings}
+
+% ── Hyperlinks (load AFTER pdfx) ─────────────────────────────────────────
+\RequirePackage{hyperref}
+\hypersetup{
+    unicode=true,
+    pdftoolbar=true,
+    pdfmenubar=true,
+    pdffitwindow=false,
+    pdfstartview={FitH},
+    pdfnewwindow=true,
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=green,
+    filecolor=black,
+    urlcolor=blue
+}
+ 
+% ── Cross-referencing (load AFTER hyperref) ───────────────────────────────
+\RequirePackage{cleveref}
+
+
+% ── Debug: show labels in margin — COMMENT OUT for final submission ───────
+\RequirePackage[notref,notcite]{showkeys}
+
+% ── Bibliography (backend=biber) ──────────────────────────────────────────
+% \addbibresource is intentionally NOT here.
+% It must be in the root .tex so the path resolves correctly in all cases.
+\RequirePackage[backend=biber, style=ieee]{biblatex}
+ 
+% ── Subfiles (load last) ──────────────────────────────────────────────────
+\RequirePackage{subfiles}
+
